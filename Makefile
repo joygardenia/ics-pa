@@ -1,5 +1,5 @@
-STUID = 231220000
-STUNAME = 张三
+STUID =102303109
+STUNAME =joygardennia 
 
 # DO NOT modify the following code!!!
 
