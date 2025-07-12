@@ -116,7 +116,7 @@ void init_monitor(int argc, char *argv[]) {
   /* Initialize devices. */
   IFDEF(CONFIG_DEVICE, init_device());
 
-  /* Perform ISA dependent initialization. */
+  /* Perform ISA dependent initialization. 1.将一个内置的客户程序读入到内存 2.初始化寄存器*/
   init_isa();
 
   /* Load the image to memory. This will overwrite the built-in image. */
