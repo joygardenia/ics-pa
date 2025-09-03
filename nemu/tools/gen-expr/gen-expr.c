@@ -42,7 +42,7 @@ void gen_num() {
   // uint32_t x = rand() % UINT32_MAX;
   uint32_t x;
   do {
-    x = choose(UINT32_MAX);
+    x = choose(65536);
   } while ((!zero_div) && (!x));
   zero_div = true;
   int n = snprintf(pos, left_space, "%u", x); // 生成长表达式, 同时不会使buf溢出
@@ -71,29 +71,40 @@ void gen_rand_op() {
   }
 }
 
-static void gen_rand_expr() {
+static void gen_rand_expr(int depth) {
+
+  if (depth <= 0)
+    assert("recursion depth is run out!");
+  else if (depth == 1) {
+    gen_num();
+    return;
+  }
+
+  depth--;
+  if (!choose(10))
+    gen(' ');
   switch (choose(3)) {
   case 0:
     gen_num();
     break;
   case 1:
     gen('(');
-    gen_rand_expr();
+    gen_rand_expr(depth);
     gen(')');
     break;
   default:
-    gen_rand_expr();
+    gen_rand_expr(depth);
     gen_rand_op();
-    gen_rand_expr();
+    gen_rand_expr(depth);
     //  break;
     // default:
     //  gen(' '); // 随机插入空格
   }
-  *pos = '\0';
+  //*pos = '\0';
 }
 
 int main(int argc, char *argv[]) {
-  int seed = time(0);
+  uint32_t seed = time(0);
   srand(seed);
   int loop = 1;
   if (argc > 1) {
@@ -101,7 +112,7 @@ int main(int argc, char *argv[]) {
   }
   int i;
   for (i = 0; i < loop; i++) {
-    gen_rand_expr();
+    gen_rand_expr(3);
 
     sprintf(code_buf, code_format, buf);
 

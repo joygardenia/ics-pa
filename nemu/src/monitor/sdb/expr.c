@@ -34,8 +34,8 @@ int mainop(int p, int q);
 
 enum {
   TK_NOTYPE = 256,
-  TK_EQ,
-  TK_NUM
+  TK_EQ = 257,
+  TK_NUM = 258
   // NUM = 48
   /* TODO: Add more token types */
 
@@ -125,6 +125,7 @@ static bool make_token(char *e) {
           ///          tokens[nr_token].type = '0';
           ///          break;
         case TK_NOTYPE:
+          continue;
         case TK_NUM:
           tokens[nr_token].type = TK_NUM;
           strncpy(tokens[nr_token].str, substr_start, substr_len);
@@ -150,7 +151,7 @@ static bool make_token(char *e) {
           break;
         default:
           TODO(); // assert
-          printf("%d\n", position);
+          // printf("%d\n", position);
         }
         copy_str(substr_start, tokens[nr_token].str, substr_len);
         nr_token++;
