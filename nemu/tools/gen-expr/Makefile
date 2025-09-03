@@ -16,3 +16,24 @@
 NAME = gen-expr
 SRCS = gen-expr.c
 include $(NEMU_HOME)/scripts/build.mk
+editor = gcc
+CFLAGS = -I$(NEMU_HOME)/include \
+         -I$(NEMU_HOME)/include/generated \
+         -I$(NEMU_HOME)/include/config \
+         -I$(NEMU_HOME)/include/cpu \
+         -I$(NEMU_HOME)/include/device \
+         -I$(NEMU_HOME)/include/memory
+
+#$(NAME): $(SRCS)
+#	$(editor) $(CFLAGS) $< -g -O0 -o $@
+print:
+	@echo LD=$(LD)
+	@echo OBJS=$(OBJS)
+	@echo LDFLAGS=$(LDFLAGS)
+	@echo ARCHIVES=$(ARCHIVES)
+	@echo LIBS=$(LIBS)
+
+
+
+
+
