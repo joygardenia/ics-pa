@@ -14,6 +14,7 @@
  ***************************************************************************************/
 
 #include "sdb.h"
+#include "common.h"
 #include <cpu/cpu.h>
 #include <isa.h>
 #include <readline/history.h>
@@ -152,6 +153,7 @@ void sdb_mainloop() {
     int i;
     for (i = 0; i < NR_CMD; i++) {
       if (strcmp(cmd, cmd_table[i].name) == 0) {
+        *str_end = '\0';
         if (cmd_table[i].handler(args) < 0) {
           return;
         }
@@ -188,14 +190,14 @@ static int cmd_info(char *args) {
   if (subcmd == 'r')
     isa_reg_display();
   else if (subcmd == 'w')
-    printf("Not set");
+    print_all_watchpoint();
   else
     printf("No such program status");
   return 0;
 }
 
 static int cmd_x(char *args) {
-  int n;
+  int n = 1;
   uint32_t addr_x;
   uint32_t mem_x;
   sscanf(args, "%d 0x%08x", &n, &addr_x);
@@ -204,12 +206,24 @@ static int cmd_x(char *args) {
   return 0;
 }
 
-static int cmd_p(char *args) { return 0; }
+static int cmd_p(char *args) {
+  bool success;
+  word_t result = expr(args, &success);
+  printf("%u\n", result);
+  return 0;
+}
 
-static int cmd_w(char *args) { return 0; }
+static int cmd_w(char *args) {
+  WP *wp_ptr = new_wp(args);
+  printf("Create a new watchpoint with\nnumber : %d\nargs : %s\ncurrent_result "
+         ": %u\n",
+         wp_ptr->NO, wp_ptr->args, wp_ptr->result);
+  return 0;
+}
 
 static int cmd_d(char *args) {
   int n;
   sscanf(args, "%d", &n);
+  free_wp(n);
   return 0;
 }

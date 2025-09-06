@@ -15,6 +15,7 @@
 
 #include <common.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 void init_monitor(int, char *[]);
 void am_init_monitor();
@@ -31,44 +32,50 @@ int main(int argc, char *argv[]) {
 #endif
 
   /* Start engine. */
-  /// engine_start();
+  engine_start();
 
-  /// return is_exit_status_bad();
-
-  /*char path[256];
-  const char *nemu_home = getenv("NEMU_HOME");
-  snprintf(path, sizeof(path), "%s/nemu/tools/gen-expr/build/input",
-  nemu_home);*/
-  FILE *fp = fopen(
-      "/home/pear/Downloads/ics2024/nemu/tools/gen-expr/build/input", "r");
-  if (!fp) {
-    perror("fopen");
-    return 1;
-  }
-
-  char line[256];
-  while (fgets(line, sizeof(line), fp)) {
-
-    bool success;
-    char expression[200];
-    word_t expected;
-
-    // 按格式：表达式 + 期望结果
-    if (sscanf(line, "%d %s", &expected, expression) != 2) {
-      fprintf(stderr, "格式错误: %s", line);
-      continue;
-    }
-
-    word_t result = expr(expression, &success);
-    if (result != expected)
-      success = false;
-    if (success) {
-      printf("[PASS] %s = %d\n", expression, result);
-    } else {
-      printf("[FAIL] %s => %d (期望 %d)\n", expression, result, expected);
-    }
-  }
-
-  fclose(fp);
-  return 0;
+  return is_exit_status_bad();
 }
+/*char path[256];
+const char *nemu_home = getenv("NEMU_HOME");
+snprintf(path, sizeof(path), "%s/nemu/tools/gen-expr/build/input",
+nemu_home);*/
+/*FILE *fp = fopen(
+    "/home/pear/Downloads/ics2024/nemu/tools/gen-expr/build/input", "r");
+if (!fp) {
+  perror("fopen");
+  return 1;
+}
+
+char line[256];
+while (fgets(line, sizeof(line), fp)) {
+
+  bool success;
+  char *expression;
+  word_t expected;
+
+  // 按格式：表达式 + 期望结果   //有空格时无法提取
+  //
+  ///if (sscanf(line, "%d %s", &expected, expression) != 2) {
+  ///  fprintf(stderr, "格式错误: %s", line);
+  ///  continue;
+  ///}
+
+
+  expected =
+      strtol(line, &expression, 10); // 10进制
+                                     // strtol(const char *restrict nptr, char
+                                     // **restrict endptr, int base)
+  Log("time to eval : %s\n", expression + 1);
+  word_t result = expr(expression + 1, &success);
+  if (result != expected)
+    success = false;
+  if (success) {
+    printf("[PASS] %s = %d\n", expression, result);
+  } else {
+    printf("[FAIL] %s => %d (期望 %d)\n", expression, result, expected);
+  }
+}
+
+fclose(fp);
+return 0;*/

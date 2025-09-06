@@ -27,6 +27,9 @@ config ISA64
   bool
   default y
 
+config CONFIG_WATCHPOINT
+  bool "Enable watchpoint"
+  default y
 
 if ISA_riscv
 source "src/isa/riscv32/Kconfig"

@@ -15,6 +15,7 @@
 
 #include "local-include/reg.h"
 #include <isa.h>
+#include <stdbool.h>
 
 const char *regs[] = {"$0", "ra", "sp",  "gp",  "tp", "t0", "t1", "t2",
                       "s0", "s1", "a0",  "a1",  "a2", "a3", "a4", "a5",
@@ -34,4 +35,17 @@ void isa_reg_display() {
     printf("\n");
 }
 
-word_t isa_reg_str2val(const char *s, bool *success) { return 0; }
+word_t isa_reg_str2val(const char *s, bool *success) {
+  int i;
+  int num_regs;
+  num_regs = sizeof(regs) / sizeof(regs[0]);
+  for (i = 0; i < num_regs; i++) {
+    if (strcmp(s, regs[i]) == 0) {
+      // printf("0x%08x\n", gpr(i)); // 仅考虑unit32_t
+      *success = true;
+      return gpr(i);
+    }
+  }
+  *success = false;
+  return 0;
+}

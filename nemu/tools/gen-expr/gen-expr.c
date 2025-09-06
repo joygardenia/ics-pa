@@ -42,7 +42,7 @@ void gen_num() {
   // uint32_t x = rand() % UINT32_MAX;
   uint32_t x;
   do {
-    x = choose(65536);
+    x = choose(1000);
   } while ((!zero_div) && (!x));
   zero_div = true;
   int n = snprintf(pos, left_space, "%u", x); // 生成长表达式, 同时不会使buf溢出
