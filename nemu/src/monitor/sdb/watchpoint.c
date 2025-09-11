@@ -67,12 +67,13 @@ void free_wp(int n) { // 将wp归还到free_链表中
 
 bool retrieve_all_wp() {
   bool remain = false;
-  for (WP *p = head; p != free_; p = p->next) {
+  for (WP *p = head->next; p != free_; p = p->next) {
     bool success;
     word_t new_res = expr(p->args, &success);
     if (p->result != new_res) {
       remain = true;
       printf("%s : %u (原值：%u)\n", p->args, new_res, p->result);
+      return remain;
     }
   }
   return remain;
@@ -80,7 +81,7 @@ bool retrieve_all_wp() {
 
 void print_all_watchpoint() {
   WP *p;
-  for (p = head; p != NULL; p = p->next)
+  for (p = head->next; p != NULL; p = p->next)
     printf("NO.%d   args:%s   current_result : %u\n", p->NO, p->args,
            p->result);
 }

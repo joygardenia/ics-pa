@@ -176,10 +176,12 @@ void init_sdb() {
 }
 
 static int cmd_si(char *args) {
-  int n;
-  sscanf(args, "%d", &n);
-  if (n == 0)
-    n = 1;
+  int n = 1;
+  if (args != NULL) {
+    int ret = sscanf(args, "%d", &n);
+    if (ret != 1)
+      n = 1;
+  }
   cpu_exec(n);
   return 0;
 }
